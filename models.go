@@ -60,14 +60,107 @@ type DynamicInput struct {
 	Script string `json:"script"`
 }
 
+type DataDomeSliderInput struct {
+	// UserAgent must be a Chrome Windows User-Agent.
+	UserAgent string `json:"userAgent"`
+
+	// DeviceLink is the URL that contains the script and starts like this:
+	// https://geo.captcha-delivery.com/captcha/?initialCid
+	DeviceLink string `json:"deviceLink"`
+
+	// Html is the response body of the GET request to the DeviceLink
+	Html string `json:"html"`
+
+	// Puzzle is the captcha puzzle image bytes, base64 encoded.
+	// The URL that returns the puzzle looks like this:
+	// https://dd.prod.captcha-delivery.com/image/2024-xx-xx/hash.jpg
+	Puzzle string `json:"puzzle"`
+
+	// Piece is the captcha puzzle piece image bytes, base64 encoded.
+	// The URL that returns the puzzle looks like this:
+	// https://dd.prod.captcha-delivery.com/image/2024-xx-xx/hash.frag.png
+	Piece string `json:"piece"`
+
+	ParentUrl string `json:"parentUrl"`
+
+	// Script is the DataDome challenge bundle the page loads with a
+	// <script defer src="..."> tag. Use datadome.ParseChallengeScriptURL on the
+	// Html to find its URL, then GET that URL with the same client and pass the
+	// response body here. Leave it empty when the page inlines the bundle.
+	//
+	// The session sends only the bundle's sha256, and sends the bundle itself
+	// when the API answers that it has not seen it yet.
+	Script string `json:"script,omitempty"`
+
+	AcceptLanguage string `json:"acceptLanguage"`
+	IP             string `json:"ip"`
+
+	// H1 is specific to this API, not part of the upstream SDK: set it when your
+	// connection to geo.captcha-delivery.com speaks HTTP/1.1 (some exits answer
+	// in it, and the payload POST then goes over it too). The payload then
+	// declares http/1.1 instead of h2, so it matches the connection that
+	// carries it. Leave it false on HTTP/2, which is what its absence means.
+	H1 bool `json:"h1,omitempty"`
+}
+
+type DataDomeInterstitialInput struct {
+	// UserAgent must be a Chrome Windows User-Agent.
+	UserAgent string `json:"userAgent"`
+
+	// DeviceLink is the URL that contains the script and starts like this:
+	// https://geo.captcha-delivery.com/interstitial/?initialCid
+	DeviceLink string `json:"deviceLink"`
+
+	// Html is the response body of the GET request to the DeviceLink
+	Html string `json:"html"`
+
+	// Script is the DataDome challenge bundle the page loads with a
+	// <script defer src="..."> tag. Use datadome.ParseChallengeScriptURL on the
+	// Html to find its URL, then GET that URL with the same client and pass the
+	// response body here. Leave it empty when the page inlines the bundle.
+	//
+	// The session sends only the bundle's sha256, and sends the bundle itself
+	// when the API answers that it has not seen it yet.
+	Script string `json:"script,omitempty"`
+
+	AcceptLanguage string `json:"acceptLanguage"`
+	IP             string `json:"ip"`
+
+	// H1 is specific to this API, not part of the upstream SDK: set it when your
+	// connection to geo.captcha-delivery.com speaks HTTP/1.1 (some exits answer
+	// in it, and the payload POST then goes over it too). The payload then
+	// declares http/1.1 instead of h2, so it matches the connection that
+	// carries it. Leave it false on HTTP/2, which is what its absence means.
+	H1 bool `json:"h1,omitempty"`
+}
+
+type DataDomeTagsInput struct {
+	// UserAgent must be a Chrome Windows User-Agent.
+	UserAgent string `json:"userAgent"`
+
+	// Cid is the current datadome cookie.
+	Cid string `json:"cid"`
+	// Ddk is the site key, static for each site: parse it from the /js/ request.
+	Ddk string `json:"ddk"`
+	// Referer is the referer header of the payload POST.
+	Referer string `json:"referer"`
+	// Type is "ch" the first time, "le" the second.
+	Type string `json:"type"`
+
+	// Version is the value of the ddv form field.
+	Version        string `json:"version"`
+	AcceptLanguage string `json:"acceptLanguage"`
+	IP             string `json:"ip"`
+}
+
 type apiResponse struct {
-	Payload  string   `json:"payload"`
-	Swhanedl string   `json:"swhanedl,omitempty"`
-	Context  string   `json:"context,omitempty"`
-	TimeZone string   `json:"timeZone,omitempty"`
-	ClientId string   `json:"clientId,omitempty"`
-	Headers  *Headers `json:"headers"`
-	Error    string   `json:"error"`
+	Payload  string      `json:"payload"`
+	Swhanedl string      `json:"swhanedl,omitempty"`
+	Context  string      `json:"context,omitempty"`
+	TimeZone string      `json:"timeZone,omitempty"`
+	ClientId string      `json:"clientId,omitempty"`
+	Headers  ClientHints `json:"headers"`
+	Error    string      `json:"error"`
 }
 
 type Headers struct {

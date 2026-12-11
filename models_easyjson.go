@@ -17,7 +17,7 @@ var (
 	_ easyjson.Marshaler
 )
 
-func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV2(in *jlexer.Lexer, out *apiResponse) {
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo(in *jlexer.Lexer, out *apiResponse) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
 		if isTopLevel {
@@ -49,12 +49,18 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV2(in *jlexer.Le
 		case "headers":
 			if in.IsNull() {
 				in.Skip()
-				out.Headers = nil
 			} else {
-				if out.Headers == nil {
-					out.Headers = new(Headers)
+				in.Delim('{')
+				out.Headers = make(ClientHints)
+				for !in.IsDelim('}') {
+					key := string(in.String())
+					in.WantColon()
+					var v1 string
+					v1 = string(in.String())
+					(out.Headers)[key] = v1
+					in.WantComma()
 				}
-				(*out.Headers).UnmarshalEasyJSON(in)
+				in.Delim('}')
 			}
 		case "error":
 			out.Error = string(in.String())
@@ -68,7 +74,7 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV2(in *jlexer.Le
 		in.Consumed()
 	}
 }
-func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV2(out *jwriter.Writer, in apiResponse) {
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo(out *jwriter.Writer, in apiResponse) {
 	out.RawByte('{')
 	first := true
 	_ = first
@@ -100,10 +106,22 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV2(out *jwriter.
 	{
 		const prefix string = ",\"headers\":"
 		out.RawString(prefix)
-		if in.Headers == nil {
-			out.RawString("null")
+		if in.Headers == nil && (out.Flags&jwriter.NilMapAsEmpty) == 0 {
+			out.RawString(`null`)
 		} else {
-			(*in.Headers).MarshalEasyJSON(out)
+			out.RawByte('{')
+			v2First := true
+			for v2Name, v2Value := range in.Headers {
+				if v2First {
+					v2First = false
+				} else {
+					out.RawByte(',')
+				}
+				out.String(string(v2Name))
+				out.RawByte(':')
+				out.String(string(v2Value))
+			}
+			out.RawByte('}')
 		}
 	}
 	{
@@ -117,27 +135,27 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV2(out *jwriter.
 // MarshalJSON supports json.Marshaler interface
 func (v apiResponse) MarshalJSON() ([]byte, error) {
 	w := jwriter.Writer{}
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV2(&w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo(&w, v)
 	return w.Buffer.BuildBytes(), w.Error
 }
 
 // MarshalEasyJSON supports easyjson.Marshaler interface
 func (v apiResponse) MarshalEasyJSON(w *jwriter.Writer) {
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV2(w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo(w, v)
 }
 
 // UnmarshalJSON supports json.Unmarshaler interface
 func (v *apiResponse) UnmarshalJSON(data []byte) error {
 	r := jlexer.Lexer{Data: data}
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV2(&r, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo(&r, v)
 	return r.Error()
 }
 
 // UnmarshalEasyJSON supports easyjson.Unmarshaler interface
 func (v *apiResponse) UnmarshalEasyJSON(l *jlexer.Lexer) {
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV2(l, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo(l, v)
 }
-func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV21(in *jlexer.Lexer, out *SensorInput) {
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo1(in *jlexer.Lexer, out *SensorInput) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
 		if isTopLevel {
@@ -186,7 +204,7 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV21(in *jlexer.L
 		in.Consumed()
 	}
 }
-func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV21(out *jwriter.Writer, in SensorInput) {
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo1(out *jwriter.Writer, in SensorInput) {
 	out.RawByte('{')
 	first := true
 	_ = first
@@ -246,27 +264,27 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV21(out *jwriter
 // MarshalJSON supports json.Marshaler interface
 func (v SensorInput) MarshalJSON() ([]byte, error) {
 	w := jwriter.Writer{}
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV21(&w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo1(&w, v)
 	return w.Buffer.BuildBytes(), w.Error
 }
 
 // MarshalEasyJSON supports easyjson.Marshaler interface
 func (v SensorInput) MarshalEasyJSON(w *jwriter.Writer) {
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV21(w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo1(w, v)
 }
 
 // UnmarshalJSON supports json.Unmarshaler interface
 func (v *SensorInput) UnmarshalJSON(data []byte) error {
 	r := jlexer.Lexer{Data: data}
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV21(&r, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo1(&r, v)
 	return r.Error()
 }
 
 // UnmarshalEasyJSON supports easyjson.Unmarshaler interface
 func (v *SensorInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV21(l, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo1(l, v)
 }
-func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV22(in *jlexer.Lexer, out *SbsdInput) {
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo2(in *jlexer.Lexer, out *SbsdInput) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
 		if isTopLevel {
@@ -313,7 +331,7 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV22(in *jlexer.L
 		in.Consumed()
 	}
 }
-func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV22(out *jwriter.Writer, in SbsdInput) {
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo2(out *jwriter.Writer, in SbsdInput) {
 	out.RawByte('{')
 	first := true
 	_ = first
@@ -368,27 +386,27 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV22(out *jwriter
 // MarshalJSON supports json.Marshaler interface
 func (v SbsdInput) MarshalJSON() ([]byte, error) {
 	w := jwriter.Writer{}
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV22(&w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo2(&w, v)
 	return w.Buffer.BuildBytes(), w.Error
 }
 
 // MarshalEasyJSON supports easyjson.Marshaler interface
 func (v SbsdInput) MarshalEasyJSON(w *jwriter.Writer) {
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV22(w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo2(w, v)
 }
 
 // UnmarshalJSON supports json.Unmarshaler interface
 func (v *SbsdInput) UnmarshalJSON(data []byte) error {
 	r := jlexer.Lexer{Data: data}
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV22(&r, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo2(&r, v)
 	return r.Error()
 }
 
 // UnmarshalEasyJSON supports easyjson.Unmarshaler interface
 func (v *SbsdInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV22(l, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo2(l, v)
 }
-func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV23(in *jlexer.Lexer, out *PixelInput) {
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo3(in *jlexer.Lexer, out *PixelInput) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
 		if isTopLevel {
@@ -427,7 +445,7 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV23(in *jlexer.L
 		in.Consumed()
 	}
 }
-func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV23(out *jwriter.Writer, in PixelInput) {
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo3(out *jwriter.Writer, in PixelInput) {
 	out.RawByte('{')
 	first := true
 	_ = first
@@ -462,27 +480,27 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV23(out *jwriter
 // MarshalJSON supports json.Marshaler interface
 func (v PixelInput) MarshalJSON() ([]byte, error) {
 	w := jwriter.Writer{}
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV23(&w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo3(&w, v)
 	return w.Buffer.BuildBytes(), w.Error
 }
 
 // MarshalEasyJSON supports easyjson.Marshaler interface
 func (v PixelInput) MarshalEasyJSON(w *jwriter.Writer) {
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV23(w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo3(w, v)
 }
 
 // UnmarshalJSON supports json.Unmarshaler interface
 func (v *PixelInput) UnmarshalJSON(data []byte) error {
 	r := jlexer.Lexer{Data: data}
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV23(&r, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo3(&r, v)
 	return r.Error()
 }
 
 // UnmarshalEasyJSON supports easyjson.Unmarshaler interface
 func (v *PixelInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV23(l, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo3(l, v)
 }
-func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV24(in *jlexer.Lexer, out *Headers) {
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo4(in *jlexer.Lexer, out *Headers) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
 		if isTopLevel {
@@ -523,7 +541,7 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV24(in *jlexer.L
 		in.Consumed()
 	}
 }
-func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV24(out *jwriter.Writer, in Headers) {
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo4(out *jwriter.Writer, in Headers) {
 	out.RawByte('{')
 	first := true
 	_ = first
@@ -563,27 +581,27 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV24(out *jwriter
 // MarshalJSON supports json.Marshaler interface
 func (v Headers) MarshalJSON() ([]byte, error) {
 	w := jwriter.Writer{}
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV24(&w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo4(&w, v)
 	return w.Buffer.BuildBytes(), w.Error
 }
 
 // MarshalEasyJSON supports easyjson.Marshaler interface
 func (v Headers) MarshalEasyJSON(w *jwriter.Writer) {
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV24(w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo4(w, v)
 }
 
 // UnmarshalJSON supports json.Unmarshaler interface
 func (v *Headers) UnmarshalJSON(data []byte) error {
 	r := jlexer.Lexer{Data: data}
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV24(&r, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo4(&r, v)
 	return r.Error()
 }
 
 // UnmarshalEasyJSON supports easyjson.Unmarshaler interface
 func (v *Headers) UnmarshalEasyJSON(l *jlexer.Lexer) {
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV24(l, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo4(l, v)
 }
-func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV25(in *jlexer.Lexer, out *DynamicInput) {
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo5(in *jlexer.Lexer, out *DynamicInput) {
 	isTopLevel := in.IsStart()
 	if in.IsNull() {
 		if isTopLevel {
@@ -614,7 +632,7 @@ func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV25(in *jlexer.L
 		in.Consumed()
 	}
 }
-func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV25(out *jwriter.Writer, in DynamicInput) {
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo5(out *jwriter.Writer, in DynamicInput) {
 	out.RawByte('{')
 	first := true
 	_ = first
@@ -629,23 +647,375 @@ func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV25(out *jwriter
 // MarshalJSON supports json.Marshaler interface
 func (v DynamicInput) MarshalJSON() ([]byte, error) {
 	w := jwriter.Writer{}
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV25(&w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo5(&w, v)
 	return w.Buffer.BuildBytes(), w.Error
 }
 
 // MarshalEasyJSON supports easyjson.Marshaler interface
 func (v DynamicInput) MarshalEasyJSON(w *jwriter.Writer) {
-	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGoV25(w, v)
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo5(w, v)
 }
 
 // UnmarshalJSON supports json.Unmarshaler interface
 func (v *DynamicInput) UnmarshalJSON(data []byte) error {
 	r := jlexer.Lexer{Data: data}
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV25(&r, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo5(&r, v)
 	return r.Error()
 }
 
 // UnmarshalEasyJSON supports easyjson.Unmarshaler interface
 func (v *DynamicInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
-	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGoV25(l, v)
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo5(l, v)
+}
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo6(in *jlexer.Lexer, out *DataDomeTagsInput) {
+	isTopLevel := in.IsStart()
+	if in.IsNull() {
+		if isTopLevel {
+			in.Consumed()
+		}
+		in.Skip()
+		return
+	}
+	in.Delim('{')
+	for !in.IsDelim('}') {
+		key := in.UnsafeFieldName(false)
+		in.WantColon()
+		if in.IsNull() {
+			in.Skip()
+			in.WantComma()
+			continue
+		}
+		switch key {
+		case "userAgent":
+			out.UserAgent = string(in.String())
+		case "cid":
+			out.Cid = string(in.String())
+		case "ddk":
+			out.Ddk = string(in.String())
+		case "referer":
+			out.Referer = string(in.String())
+		case "type":
+			out.Type = string(in.String())
+		case "version":
+			out.Version = string(in.String())
+		case "acceptLanguage":
+			out.AcceptLanguage = string(in.String())
+		case "ip":
+			out.IP = string(in.String())
+		default:
+			in.SkipRecursive()
+		}
+		in.WantComma()
+	}
+	in.Delim('}')
+	if isTopLevel {
+		in.Consumed()
+	}
+}
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo6(out *jwriter.Writer, in DataDomeTagsInput) {
+	out.RawByte('{')
+	first := true
+	_ = first
+	{
+		const prefix string = ",\"userAgent\":"
+		out.RawString(prefix[1:])
+		out.String(string(in.UserAgent))
+	}
+	{
+		const prefix string = ",\"cid\":"
+		out.RawString(prefix)
+		out.String(string(in.Cid))
+	}
+	{
+		const prefix string = ",\"ddk\":"
+		out.RawString(prefix)
+		out.String(string(in.Ddk))
+	}
+	{
+		const prefix string = ",\"referer\":"
+		out.RawString(prefix)
+		out.String(string(in.Referer))
+	}
+	{
+		const prefix string = ",\"type\":"
+		out.RawString(prefix)
+		out.String(string(in.Type))
+	}
+	{
+		const prefix string = ",\"version\":"
+		out.RawString(prefix)
+		out.String(string(in.Version))
+	}
+	{
+		const prefix string = ",\"acceptLanguage\":"
+		out.RawString(prefix)
+		out.String(string(in.AcceptLanguage))
+	}
+	{
+		const prefix string = ",\"ip\":"
+		out.RawString(prefix)
+		out.String(string(in.IP))
+	}
+	out.RawByte('}')
+}
+
+// MarshalJSON supports json.Marshaler interface
+func (v DataDomeTagsInput) MarshalJSON() ([]byte, error) {
+	w := jwriter.Writer{}
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo6(&w, v)
+	return w.Buffer.BuildBytes(), w.Error
+}
+
+// MarshalEasyJSON supports easyjson.Marshaler interface
+func (v DataDomeTagsInput) MarshalEasyJSON(w *jwriter.Writer) {
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo6(w, v)
+}
+
+// UnmarshalJSON supports json.Unmarshaler interface
+func (v *DataDomeTagsInput) UnmarshalJSON(data []byte) error {
+	r := jlexer.Lexer{Data: data}
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo6(&r, v)
+	return r.Error()
+}
+
+// UnmarshalEasyJSON supports easyjson.Unmarshaler interface
+func (v *DataDomeTagsInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo6(l, v)
+}
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo7(in *jlexer.Lexer, out *DataDomeSliderInput) {
+	isTopLevel := in.IsStart()
+	if in.IsNull() {
+		if isTopLevel {
+			in.Consumed()
+		}
+		in.Skip()
+		return
+	}
+	in.Delim('{')
+	for !in.IsDelim('}') {
+		key := in.UnsafeFieldName(false)
+		in.WantColon()
+		if in.IsNull() {
+			in.Skip()
+			in.WantComma()
+			continue
+		}
+		switch key {
+		case "userAgent":
+			out.UserAgent = string(in.String())
+		case "deviceLink":
+			out.DeviceLink = string(in.String())
+		case "html":
+			out.Html = string(in.String())
+		case "puzzle":
+			out.Puzzle = string(in.String())
+		case "piece":
+			out.Piece = string(in.String())
+		case "parentUrl":
+			out.ParentUrl = string(in.String())
+		case "script":
+			out.Script = string(in.String())
+		case "acceptLanguage":
+			out.AcceptLanguage = string(in.String())
+		case "ip":
+			out.IP = string(in.String())
+		case "h1":
+			out.H1 = bool(in.Bool())
+		default:
+			in.SkipRecursive()
+		}
+		in.WantComma()
+	}
+	in.Delim('}')
+	if isTopLevel {
+		in.Consumed()
+	}
+}
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo7(out *jwriter.Writer, in DataDomeSliderInput) {
+	out.RawByte('{')
+	first := true
+	_ = first
+	{
+		const prefix string = ",\"userAgent\":"
+		out.RawString(prefix[1:])
+		out.String(string(in.UserAgent))
+	}
+	{
+		const prefix string = ",\"deviceLink\":"
+		out.RawString(prefix)
+		out.String(string(in.DeviceLink))
+	}
+	{
+		const prefix string = ",\"html\":"
+		out.RawString(prefix)
+		out.String(string(in.Html))
+	}
+	{
+		const prefix string = ",\"puzzle\":"
+		out.RawString(prefix)
+		out.String(string(in.Puzzle))
+	}
+	{
+		const prefix string = ",\"piece\":"
+		out.RawString(prefix)
+		out.String(string(in.Piece))
+	}
+	{
+		const prefix string = ",\"parentUrl\":"
+		out.RawString(prefix)
+		out.String(string(in.ParentUrl))
+	}
+	if in.Script != "" {
+		const prefix string = ",\"script\":"
+		out.RawString(prefix)
+		out.String(string(in.Script))
+	}
+	{
+		const prefix string = ",\"acceptLanguage\":"
+		out.RawString(prefix)
+		out.String(string(in.AcceptLanguage))
+	}
+	{
+		const prefix string = ",\"ip\":"
+		out.RawString(prefix)
+		out.String(string(in.IP))
+	}
+	if in.H1 {
+		const prefix string = ",\"h1\":"
+		out.RawString(prefix)
+		out.Bool(bool(in.H1))
+	}
+	out.RawByte('}')
+}
+
+// MarshalJSON supports json.Marshaler interface
+func (v DataDomeSliderInput) MarshalJSON() ([]byte, error) {
+	w := jwriter.Writer{}
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo7(&w, v)
+	return w.Buffer.BuildBytes(), w.Error
+}
+
+// MarshalEasyJSON supports easyjson.Marshaler interface
+func (v DataDomeSliderInput) MarshalEasyJSON(w *jwriter.Writer) {
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo7(w, v)
+}
+
+// UnmarshalJSON supports json.Unmarshaler interface
+func (v *DataDomeSliderInput) UnmarshalJSON(data []byte) error {
+	r := jlexer.Lexer{Data: data}
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo7(&r, v)
+	return r.Error()
+}
+
+// UnmarshalEasyJSON supports easyjson.Unmarshaler interface
+func (v *DataDomeSliderInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo7(l, v)
+}
+func easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo8(in *jlexer.Lexer, out *DataDomeInterstitialInput) {
+	isTopLevel := in.IsStart()
+	if in.IsNull() {
+		if isTopLevel {
+			in.Consumed()
+		}
+		in.Skip()
+		return
+	}
+	in.Delim('{')
+	for !in.IsDelim('}') {
+		key := in.UnsafeFieldName(false)
+		in.WantColon()
+		if in.IsNull() {
+			in.Skip()
+			in.WantComma()
+			continue
+		}
+		switch key {
+		case "userAgent":
+			out.UserAgent = string(in.String())
+		case "deviceLink":
+			out.DeviceLink = string(in.String())
+		case "html":
+			out.Html = string(in.String())
+		case "script":
+			out.Script = string(in.String())
+		case "acceptLanguage":
+			out.AcceptLanguage = string(in.String())
+		case "ip":
+			out.IP = string(in.String())
+		case "h1":
+			out.H1 = bool(in.Bool())
+		default:
+			in.SkipRecursive()
+		}
+		in.WantComma()
+	}
+	in.Delim('}')
+	if isTopLevel {
+		in.Consumed()
+	}
+}
+func easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo8(out *jwriter.Writer, in DataDomeInterstitialInput) {
+	out.RawByte('{')
+	first := true
+	_ = first
+	{
+		const prefix string = ",\"userAgent\":"
+		out.RawString(prefix[1:])
+		out.String(string(in.UserAgent))
+	}
+	{
+		const prefix string = ",\"deviceLink\":"
+		out.RawString(prefix)
+		out.String(string(in.DeviceLink))
+	}
+	{
+		const prefix string = ",\"html\":"
+		out.RawString(prefix)
+		out.String(string(in.Html))
+	}
+	if in.Script != "" {
+		const prefix string = ",\"script\":"
+		out.RawString(prefix)
+		out.String(string(in.Script))
+	}
+	{
+		const prefix string = ",\"acceptLanguage\":"
+		out.RawString(prefix)
+		out.String(string(in.AcceptLanguage))
+	}
+	{
+		const prefix string = ",\"ip\":"
+		out.RawString(prefix)
+		out.String(string(in.IP))
+	}
+	if in.H1 {
+		const prefix string = ",\"h1\":"
+		out.RawString(prefix)
+		out.Bool(bool(in.H1))
+	}
+	out.RawByte('}')
+}
+
+// MarshalJSON supports json.Marshaler interface
+func (v DataDomeInterstitialInput) MarshalJSON() ([]byte, error) {
+	w := jwriter.Writer{}
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo8(&w, v)
+	return w.Buffer.BuildBytes(), w.Error
+}
+
+// MarshalEasyJSON supports easyjson.Marshaler interface
+func (v DataDomeInterstitialInput) MarshalEasyJSON(w *jwriter.Writer) {
+	easyjsonD2b7633eEncodeGithubComSoldOutDevSoldUniversalSdkGo8(w, v)
+}
+
+// UnmarshalJSON supports json.Unmarshaler interface
+func (v *DataDomeInterstitialInput) UnmarshalJSON(data []byte) error {
+	r := jlexer.Lexer{Data: data}
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo8(&r, v)
+	return r.Error()
+}
+
+// UnmarshalEasyJSON supports easyjson.Unmarshaler interface
+func (v *DataDomeInterstitialInput) UnmarshalEasyJSON(l *jlexer.Lexer) {
+	easyjsonD2b7633eDecodeGithubComSoldOutDevSoldUniversalSdkGo8(l, v)
 }

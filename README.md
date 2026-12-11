@@ -1,6 +1,6 @@
 # Universal SDK — Go
 
-Go SDK for **Akamai Bot Manager**: sensor data generation, pixel and SBSD challenges, sec-cpt solving and `_abck` cookie validation.
+Go SDK for **Akamai Bot Manager** (sensor data generation, pixel and SBSD challenges, sec-cpt solving and `_abck` cookie validation) and **DataDome** (interstitial, slider and tags).
 
 ## 🔑 Getting API Access
 
@@ -119,6 +119,91 @@ sbsdData, sbsdContext, err = session.GenerateSbsdData(ctx, &universalsdk.SbsdInp
 	// other SBSD parameters
 })
 ```
+
+## 🎯 DataDome
+
+Solve **DataDome** interstitial pages and slider captchas, and generate tags payloads. Every DataDome method returns a
+result struct (`Payload` plus `ClientHints`), so fields the API adds later arrive without breaking your code.
+
+### Device check link and challenge bundle
+
+```go
+import "github.com/sold-out-dev/sold-universal-sdk-go/datadome"
+
+deviceLink, err := datadome.ParseInterstitialDeviceCheckLink(blockedBody, datadomeCookie, referer)
+// or, for a captcha: datadome.ParseSliderDeviceCheckLink(blockedBody, datadomeCookie, referer)
+// GET deviceLink with your own client and keep the body as html
+
+// DataDome serves the bundle either inlined or with a <script defer src="...">, per request
+var script string
+if scriptURL, ok := datadome.ParseChallengeScriptURL(html); ok {
+	script = fetch(scriptURL) // same client, proxy and headers as the challenge page
+}
+```
+
+Pass the bundle as `Script`. The session sends only its sha256 first and the bundle itself only when the API has not
+seen it yet, so a bundle crosses the network once for every client, not once per solve.
+
+### Interstitial
+
+```go
+result, err := session.GenerateDataDomeInterstitial(ctx, &universalsdk.DataDomeInterstitialInput{
+	UserAgent:      userAgent,
+	DeviceLink:     deviceLink,
+	Html:           html,
+	Script:         script,
+	AcceptLanguage: acceptLanguage,
+	IP:             ip,
+})
+// POST result.Payload to https://geo.captcha-delivery.com/interstitial/
+```
+
+### Slider
+
+```go
+result, err := session.GenerateDataDomeSlider(ctx, &universalsdk.DataDomeSliderInput{
+	UserAgent:      userAgent,
+	DeviceLink:     deviceLink,
+	Html:           html,
+	Puzzle:         puzzleBase64, // the .jpg image
+	Piece:          pieceBase64,  // the .frag.png image
+	ParentUrl:      parentUrl,
+	Script:         script,
+	AcceptLanguage: acceptLanguage,
+	IP:             ip,
+})
+// GET result.Payload (the check URL)
+```
+
+### Tags
+
+```go
+result, err := session.GenerateDataDomeTags(ctx, &universalsdk.DataDomeTagsInput{
+	UserAgent:      userAgent,
+	Cid:            datadomeCookie,
+	Ddk:            ddk,
+	Referer:        referer,
+	Type:           "ch", // "ch" the first time, "le" the second
+	Version:        version,
+	AcceptLanguage: acceptLanguage,
+	IP:             ip,
+})
+// POST result.Payload to DataDome's collector
+```
+
+### HTTP/1.1 (`H1`)
+
+`H1` is an optional field specific to this API (code written for the upstream SDK never sets it, and works
+unchanged). Set `H1: true` on `DataDomeInterstitialInput` or `DataDomeSliderInput` when your connection to
+`geo.captcha-delivery.com` speaks HTTP/1.1: some exits answer in it, and the payload POST then goes over it too. The
+payload then declares `http/1.1` instead of `h2`, so it matches the connection that carries it. Leave it false on
+HTTP/2, which is what its absence means.
+
+### Client hints
+
+`ClientHints` holds the Accept-CH headers of the device the payload was generated for, keyed by lowercase header
+name and ready to send verbatim. Send `sec-ch-ua`, `sec-ch-ua-mobile` and `sec-ch-ua-platform` on every request, and
+any other hint only if the site asked for it in its `Accept-CH` response header.
 
 ## 📄 License
 

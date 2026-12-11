@@ -11,11 +11,18 @@ import (
 	"github.com/mailru/easyjson/jwriter"
 	"github.com/sold-out-dev/sold-universal-sdk-go/internal"
 	"net/http"
+	"strings"
 )
 
 func sendRequest[V easyjson.Marshaler, T easyjson.Unmarshaler](ctx context.Context, s *Session, url string, input V) (response T, err error) {
+	response, _, err = sendRequestStatus[V, T](ctx, s, url, input)
+	return response, err
+}
+
+// sendRequestStatus is sendRequest that also returns the HTTP status code.
+func sendRequestStatus[V easyjson.Marshaler, T easyjson.Unmarshaler](ctx context.Context, s *Session, url string, input V) (response T, status int, err error) {
 	if s.ApiKey == "" {
-		return response, errors.New("missing api key")
+		return response, 0, errors.New("missing api key")
 	}
 
 	w := jwriter.Writer{
@@ -28,7 +35,7 @@ func sendRequest[V easyjson.Marshaler, T easyjson.Unmarshaler](ctx context.Conte
 	input.MarshalEasyJSON(&w)
 
 	if w.Error != nil {
-		return response, w.Error
+		return response, 0, w.Error
 	}
 	payload := w.Buffer.BuildBytes()
 
@@ -37,7 +44,7 @@ func sendRequest[V easyjson.Marshaler, T easyjson.Unmarshaler](ctx context.Conte
 	if len(payload) > 1000 {
 		compressedPayload, err := compressPayload(payload, s.Compression)
 		if err != nil {
-			return response, fmt.Errorf("failed to compress request body with %s: %w", s.Compression, err)
+			return response, 0, fmt.Errorf("failed to compress request body with %s: %w", s.Compression, err)
 		}
 		payload = compressedPayload
 		useCompression = true
@@ -45,7 +52,7 @@ func sendRequest[V easyjson.Marshaler, T easyjson.Unmarshaler](ctx context.Conte
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(payload))
 	if err != nil {
-		return response, err
+		return response, 0, err
 	}
 
 	req.Header.Set("content-type", "application/json")
@@ -59,20 +66,24 @@ func sendRequest[V easyjson.Marshaler, T easyjson.Unmarshaler](ctx context.Conte
 
 	resp, err := s.Client.Do(req)
 	if err != nil {
-		return response, err
+		return response, 0, err
 	}
 	defer resp.Body.Close()
 
 	respBody, err := internal.DecompressResponse(resp)
 	if err != nil {
-		return response, err
+		return response, resp.StatusCode, err
 	}
 
 	if err := jsoniter.Unmarshal(respBody, &response); err != nil {
-		return response, err
+		snippet := strings.TrimSpace(string(respBody))
+		if len(snippet) > 200 {
+			snippet = snippet[:200]
+		}
+		return response, resp.StatusCode, fmt.Errorf("invalid JSON response (HTTP %d): %s: %w", resp.StatusCode, snippet, err)
 	}
 
-	return response, nil
+	return response, resp.StatusCode, nil
 }
 
 // compressPayload compresses the payload using the specified compression algorithm
